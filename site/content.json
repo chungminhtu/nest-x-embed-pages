@@ -1,43 +1,33 @@
 {
   "version": 2,
   "title": "Bài X đã lưu",
-  "updatedAt": "2026-12-03T07:08:32.230Z",
+  "updatedAt": "2026-12-03T07:12:59.836Z",
   "tree": [
     {
       "id": "home",
       "title": "Trang chủ",
       "children": [
         {
-          "id": "ehyl9gls",
-          "title": "Nhánh 07:07:58 P2",
-          "children": [],
-          "blocks": []
-        },
-        {
-          "id": "z6ttxtpt",
-          "title": "Cấp 2 07:07:58 (P1)",
+          "id": "ct6gb62g",
+          "title": "Cấp 2 07:12:54",
           "children": [
             {
-              "id": "enxy20dg",
-              "title": "Cấp 3 07:07:58",
+              "id": "n19nfrn3",
+              "title": "Cấp 3 07:12:54",
               "children": [],
               "blocks": [
                 {
-                  "id": "li75cdtb",
+                  "id": "33bukcmy",
                   "type": "text",
-                  "text": "Trang cấp 3 tạo lúc 07:07:58"
-                },
-                {
-                  "id": "bw454go1",
-                  "type": "text",
-                  "text": "Thêm bởi P2"
-                },
-                {
-                  "id": "569e76o5",
-                  "type": "text",
-                  "text": "P2 sửa thêm, không xung đột"
+                  "text": "Trang cấp 3 tạo lúc 07:12:54"
                 }
               ]
+            },
+            {
+              "id": "tawk2frx",
+              "title": "Nhánh 07:12:54",
+              "children": [],
+              "blocks": []
             }
           ],
           "blocks": []
