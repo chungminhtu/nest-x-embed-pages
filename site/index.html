@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Bài X đã lưu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700&subset=latin,vietnamese&display=swap">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body class="with-tree">
@@ -116,7 +119,24 @@
           a.textContent = p.title || '(không tên)';
           $('crumbs').append(a, ' › ');
         }
-        for (const block of node.blocks) main.appendChild(renderBlock(block));
+        // Text right after an X Article card is that article's full text:
+        // frame it so readers see it is embedded content, not page prose.
+        let frame = null;
+        for (const block of node.blocks) {
+          const el = renderBlock(block);
+          if (block.type === 'text' && frame) frame.appendChild(el);
+          else main.appendChild(el);
+          if (block.type === 'x') {
+            frame = null;
+            if (block.post?.article) {
+              frame = document.createElement('section');
+              frame.className = 'article-frame';
+              frame.setAttribute('aria-label', 'Nội dung X Article');
+              main.appendChild(frame);
+            }
+          }
+        }
+        main.querySelectorAll('.article-frame:empty').forEach((f) => f.remove());
         if (!node.blocks.length && !node.children.length) main.innerHTML = '<p class="muted">Trang trống.</p>';
         for (const c of node.children) {
           const li = document.createElement('li');

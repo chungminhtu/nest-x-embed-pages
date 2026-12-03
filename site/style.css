@@ -6,16 +6,17 @@
   --accent: #1d9bf0;
   --danger: #c62828;
   --panel: #ffffff;
+  --frame: #9fb3c8;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #111317; --fg: #e7e9ea; --muted: #8b98a5; --line: #2f3336; --panel: #1a1d22; }
+  :root { --bg: #111317; --fg: #e7e9ea; --muted: #8b98a5; --line: #2f3336; --panel: #1a1d22; --frame: #4a5a6b; }
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 15px/1.5 "Lexend Deca", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .bar {
   max-width: 880px; margin: 0 auto; padding: 16px;
@@ -35,6 +36,19 @@ body {
 .btn:disabled { opacity: .5; cursor: default; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn.danger { color: var(--danger); }
+
+input, textarea, select, button { font-family: inherit; }
+
+/* viewer: frame embedded X content so it reads as embedded */
+.with-tree .colanode-embed-card {
+  border: 2px solid var(--frame) !important; border-radius: 16px !important;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .08);
+}
+.article-frame {
+  display: grid; gap: 16px; min-width: 0; padding: 20px;
+  border: 2px solid var(--frame); border-radius: 16px; background: var(--panel);
+  box-shadow: 0 1px 3px rgb(0 0 0 / .08);
+}
 
 /* editor */
 .panel {
@@ -118,4 +132,5 @@ dialog.conflict label { display: block; padding: 4px 0; }
   .with-tree.tree-open .tree { display: block; }
   .tree-row { min-height: 40px; }
   .editor .tree-edit { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .article-frame { padding: 14px 12px; border-radius: 12px; }
 }
