@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "Bài X đã lưu",
-  "updatedAt": "2026-12-03T07:13:10.541Z",
+  "updatedAt": "2026-12-03T07:13:22.215Z",
   "tree": [
     {
       "id": "home",
@@ -25,12 +25,17 @@
                   "id": "uproo4cl",
                   "type": "text",
                   "text": "Thêm bởi P2"
+                },
+                {
+                  "id": "494maqv0",
+                  "type": "text",
+                  "text": "P2 sửa thêm, không xung đột"
                 }
               ]
             },
             {
               "id": "tawk2frx",
-              "title": "Nhánh 07:12:54 P1",
+              "title": "Nhánh 07:12:54 P2",
               "children": [],
               "blocks": []
             }
