@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "Bài X đã lưu",
-  "updatedAt": "2026-12-03T07:08:04.340Z",
+  "updatedAt": "2026-12-03T07:08:07.275Z",
   "tree": [
     {
       "id": "home",
@@ -20,6 +20,11 @@
                   "id": "li75cdtb",
                   "type": "text",
                   "text": "Trang cấp 3 tạo lúc 07:07:58"
+                },
+                {
+                  "id": "bw454go1",
+                  "type": "text",
+                  "text": "Thêm bởi P2"
                 }
               ]
             },
