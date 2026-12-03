@@ -1,12 +1,18 @@
 {
   "version": 2,
   "title": "Bài X đã lưu",
-  "updatedAt": "2026-12-03T07:08:22.782Z",
+  "updatedAt": "2026-12-03T07:08:32.230Z",
   "tree": [
     {
       "id": "home",
       "title": "Trang chủ",
       "children": [
+        {
+          "id": "ehyl9gls",
+          "title": "Nhánh 07:07:58 P2",
+          "children": [],
+          "blocks": []
+        },
         {
           "id": "z6ttxtpt",
           "title": "Cấp 2 07:07:58 (P1)",
@@ -32,12 +38,6 @@
                   "text": "P2 sửa thêm, không xung đột"
                 }
               ]
-            },
-            {
-              "id": "ehyl9gls",
-              "title": "Nhánh 07:07:58 P2",
-              "children": [],
-              "blocks": []
             }
           ],
           "blocks": []
