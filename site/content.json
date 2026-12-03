@@ -1,36 +1,70 @@
 {
+  "version": 2,
   "title": "Bài X đã lưu",
-  "updatedAt": "2026-12-03T04:36:22.983Z",
-  "blocks": [
+  "updatedAt": "2026-12-03T07:08:04.340Z",
+  "tree": [
     {
-      "id": "ltmcbcii",
-      "type": "x",
-      "url": "https://x.com/ronykax/status/2127845561516876247",
-      "post": {
-        "id": "2127845561516876247",
-        "url": "https://x.com/ronykax/status/2127845561516876247",
-        "text": "niche apps need niche icons. no icon pack has them.\n\nyour agent can draw them to match your app.\n\nhttps://skills.ronykax.com/draw-icons",
-        "translated": "ứng dụng thích hợp cần các biểu tượng thích hợp. không có gói biểu tượng nào có chúng.\n\nđại lý của bạn có thể vẽ chúng để phù hợp với ứng dụng của bạn.\n\nhttps://skills.ronykax.com/draw-icons",
-        "sourceLang": "en",
-        "provider": "google",
-        "createdAt": "Tue Dec 01 19:21:29 +0000 2026",
-        "author": {
-          "name": "rony",
-          "screenName": "ronykax",
-          "avatarUrl": "https://pbs.twimg.com/profile_images/2120238992054763520/W0cwf1K5_200x200.jpg",
-          "verified": true
-        },
-        "media": [
-          {
-            "kind": "video",
-            "src": "https://video.twimg.com/amplify_video/2127844986372952064/vid/avc1/720x720/xxVMRS3kud9nMvJq.mp4?tag=29",
-            "poster": "https://pbs.twimg.com/amplify_video_thumb/2127844986372952064/img/TIxxyGxtOBYNxFb3.jpg",
-            "width": 1080,
-            "height": 1080
+      "id": "home",
+      "title": "Trang chủ",
+      "children": [
+        {
+          "id": "z6ttxtpt",
+          "title": "Cấp 2 07:07:58",
+          "children": [
+            {
+              "id": "enxy20dg",
+              "title": "Cấp 3 07:07:58",
+              "children": [],
+              "blocks": [
+                {
+                  "id": "li75cdtb",
+                  "type": "text",
+                  "text": "Trang cấp 3 tạo lúc 07:07:58"
+                }
+              ]
+            },
+            {
+              "id": "ehyl9gls",
+              "title": "Nhánh 07:07:58",
+              "children": [],
+              "blocks": []
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "blocks": [
+        {
+          "id": "ltmcbcii",
+          "type": "x",
+          "url": "https://x.com/ronykax/status/2127845561516876247",
+          "post": {
+            "id": "2127845561516876247",
+            "url": "https://x.com/ronykax/status/2127845561516876247",
+            "text": "niche apps need niche icons. no icon pack has them.\n\nyour agent can draw them to match your app.\n\nhttps://skills.ronykax.com/draw-icons",
+            "translated": "ứng dụng thích hợp cần các biểu tượng thích hợp. không có gói biểu tượng nào có chúng.\n\nđại lý của bạn có thể vẽ chúng để phù hợp với ứng dụng của bạn.\n\nhttps://skills.ronykax.com/draw-icons",
+            "sourceLang": "en",
+            "provider": "google",
+            "createdAt": "Tue Dec 01 19:21:29 +0000 2026",
+            "author": {
+              "name": "rony",
+              "screenName": "ronykax",
+              "avatarUrl": "https://pbs.twimg.com/profile_images/2120238992054763520/W0cwf1K5_200x200.jpg",
+              "verified": true
+            },
+            "media": [
+              {
+                "kind": "video",
+                "src": "https://video.twimg.com/amplify_video/2127844986372952064/vid/avc1/720x720/xxVMRS3kud9nMvJq.mp4?tag=29",
+                "poster": "https://pbs.twimg.com/amplify_video_thumb/2127844986372952064/img/TIxxyGxtOBYNxFb3.jpg",
+                "width": 1080,
+                "height": 1080
+              }
+            ],
+            "article": null
           }
-        ],
-        "article": null
-      }
+        }
+      ]
     }
   ]
 }
