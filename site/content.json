@@ -1,7 +1,7 @@
 {
   "version": 2,
   "title": "Bài X đã lưu",
-  "updatedAt": "2026-12-03T07:08:12.632Z",
+  "updatedAt": "2026-12-03T07:08:22.782Z",
   "tree": [
     {
       "id": "home",
@@ -25,12 +25,17 @@
                   "id": "bw454go1",
                   "type": "text",
                   "text": "Thêm bởi P2"
+                },
+                {
+                  "id": "569e76o5",
+                  "type": "text",
+                  "text": "P2 sửa thêm, không xung đột"
                 }
               ]
             },
             {
               "id": "ehyl9gls",
-              "title": "Nhánh 07:07:58 P1",
+              "title": "Nhánh 07:07:58 P2",
               "children": [],
               "blocks": []
             }
