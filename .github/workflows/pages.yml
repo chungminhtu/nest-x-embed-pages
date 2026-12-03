@@ -23,7 +23,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check content.json
-        run: python3 -c "import json; d=json.load(open('site/content.json')); assert isinstance(d.get('blocks'), list)"
+        run: |
+          python3 - <<'PY'
+          import json
+          d = json.load(open('site/content.json'))
+          if 'tree' in d:
+              ids = []
+              def walk(nodes):
+                  assert isinstance(nodes, list)
+                  for n in nodes:
+                      assert isinstance(n.get('id'), str) and n['id'], n
+                      assert isinstance(n.get('blocks'), list), n['id']
+                      ids.append(n['id'])
+                      walk(n.get('children', []))
+              walk(d['tree'])
+              assert len(ids) == len(set(ids)), 'duplicate node id'
+          else:
+              assert isinstance(d.get('blocks'), list)
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

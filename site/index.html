@@ -7,25 +7,147 @@
   <title>Bài X đã lưu</title>
   <link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body class="with-tree">
   <header class="bar">
-    <h1 id="title">Bài X đã lưu</h1>
-    <a class="btn" href="./edit.html">Sửa</a>
+    <button class="btn icon menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <h1 id="siteTitle">Bài X đã lưu</h1>
+    <a class="btn" id="editLink" href="./edit.html">Sửa</a>
   </header>
-  <main id="blocks" class="blocks"></main>
-  <footer class="foot" id="updated"></footer>
+  <div class="layout">
+    <nav class="tree" id="tree" aria-label="Mục lục"></nav>
+    <section class="page">
+      <div class="page-head">
+        <div class="crumbs" id="crumbs"></div>
+        <h2 id="pageTitle"></h2>
+        <button class="btn" id="copyLink" type="button">Sao chép link</button>
+      </div>
+      <main id="blocks" class="blocks"></main>
+      <ul class="subpages" id="subpages"></ul>
+      <footer class="foot" id="updated"></footer>
+    </section>
+  </div>
   <script type="module">
     import { loadPublishedContent, renderBlock } from './js/render.js';
+    import { findNode, pathTo } from './js/tree.js';
+
+    const OPEN_KEY = 'xembed.collapsed';
+    const $ = (id) => document.getElementById(id);
+    const readCollapsed = () => {
+      try { return new Set(JSON.parse(localStorage.getItem(OPEN_KEY) || '[]')); } catch { return new Set(); }
+    };
+    const collapsed = readCollapsed();
+    const saveCollapsed = () => {
+      try { localStorage.setItem(OPEN_KEY, JSON.stringify([...collapsed])); } catch { /* private mode */ }
+    };
+
     const content = await loadPublishedContent();
-    document.title = content.title || document.title;
-    document.getElementById('title').textContent = content.title || 'Bài X đã lưu';
-    const main = document.getElementById('blocks');
-    if (!content.blocks.length) main.innerHTML = '<p class="muted">Chưa có nội dung.</p>';
-    for (const block of content.blocks) main.appendChild(renderBlock(block));
-    if (content.updatedAt) {
-      document.getElementById('updated').textContent =
-        'Cập nhật ' + new Date(content.updatedAt).toLocaleString('vi-VN');
-    }
+    document.getElementById('siteTitle').textContent = content.title;
+    const firstId = content.tree[0]?.id;
+    const currentId = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')) || firstId;
+    const linkFor = (id) => `${location.origin}${location.pathname}#/${encodeURIComponent(id)}`;
+
+    const drawTree = (activeId) => {
+      const nav = $('tree');
+      nav.replaceChildren();
+      const list = (nodes, depth) => {
+        const ul = document.createElement('ul');
+        for (const node of nodes) {
+          const li = document.createElement('li');
+          li.dataset.nodeId = node.id;
+          const row = document.createElement('div');
+          row.className = 'tree-row' + (node.id === activeId ? ' active' : '');
+          row.style.setProperty('--depth', depth);
+          const twisty = document.createElement('button');
+          twisty.type = 'button';
+          twisty.className = 'twisty';
+          if (node.children.length) {
+            const open = !collapsed.has(node.id);
+            twisty.textContent = open ? '▾' : '▸';
+            twisty.setAttribute('aria-label', open ? 'Thu gọn' : 'Mở rộng');
+            twisty.setAttribute('aria-expanded', String(open));
+            twisty.addEventListener('click', () => {
+              if (collapsed.has(node.id)) collapsed.delete(node.id); else collapsed.add(node.id);
+              saveCollapsed();
+              drawTree(currentId());
+            });
+          } else {
+            twisty.disabled = true;
+            twisty.setAttribute('aria-hidden', 'true');
+          }
+          const a = document.createElement('a');
+          a.href = `#/${encodeURIComponent(node.id)}`;
+          a.textContent = node.title || '(không tên)';
+          if (node.id === activeId) a.setAttribute('aria-current', 'page');
+          row.append(twisty, a);
+          li.appendChild(row);
+          if (node.children.length && !collapsed.has(node.id)) li.appendChild(list(node.children, depth + 1));
+          ul.appendChild(li);
+        }
+        return ul;
+      };
+      if (content.tree.length) nav.appendChild(list(content.tree, 0));
+    };
+
+    const show = () => {
+      const id = currentId();
+      const hit = id ? findNode(content.tree, id) : null;
+      // A shared link always shows its branch, even if the reader folded it.
+      for (const n of pathTo(content.tree, id).slice(0, -1)) collapsed.delete(n.id);
+      drawTree(id);
+      const main = $('blocks');
+      main.replaceChildren();
+      $('subpages').replaceChildren();
+      $('crumbs').replaceChildren();
+      if (!hit) {
+        $('pageTitle').textContent = content.tree.length ? 'Không tìm thấy trang này' : 'Chưa có nội dung';
+        $('copyLink').hidden = true;
+        document.title = content.title;
+        $('editLink').href = './edit.html';
+      } else {
+        const node = hit.node;
+        $('pageTitle').textContent = node.title || '(không tên)';
+        document.title = `${node.title} · ${content.title}`;
+        $('copyLink').hidden = false;
+        $('editLink').href = `./edit.html#/${encodeURIComponent(node.id)}`;
+        const trail = pathTo(content.tree, node.id).slice(0, -1);
+        for (const p of trail) {
+          const a = document.createElement('a');
+          a.href = `#/${encodeURIComponent(p.id)}`;
+          a.textContent = p.title || '(không tên)';
+          $('crumbs').append(a, ' › ');
+        }
+        for (const block of node.blocks) main.appendChild(renderBlock(block));
+        if (!node.blocks.length && !node.children.length) main.innerHTML = '<p class="muted">Trang trống.</p>';
+        for (const c of node.children) {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `#/${encodeURIComponent(c.id)}`;
+          a.textContent = c.title || '(không tên)';
+          li.appendChild(a);
+          $('subpages').appendChild(li);
+        }
+      }
+      document.body.classList.remove('tree-open');
+      $('menuToggle').setAttribute('aria-expanded', 'false');
+      document.body.dataset.page = hit ? hit.node.id : '';
+      window.scrollTo(0, 0);
+    };
+
+    $('copyLink').addEventListener('click', async () => {
+      const url = linkFor(currentId());
+      let ok = false;
+      try { await navigator.clipboard.writeText(url); ok = true; } catch { /* no clipboard permission */ }
+      if (!ok) window.prompt('Sao chép link này:', url);
+      $('copyLink').textContent = ok ? 'Đã sao chép' : 'Sao chép link';
+      setTimeout(() => { $('copyLink').textContent = 'Sao chép link'; }, 1500);
+    });
+    $('menuToggle').addEventListener('click', () => {
+      const open = document.body.classList.toggle('tree-open');
+      $('menuToggle').setAttribute('aria-expanded', String(open));
+    });
+    window.addEventListener('hashchange', show);
+    show();
+    if (content.updatedAt) $('updated').textContent = 'Cập nhật ' + new Date(content.updatedAt).toLocaleString('vi-VN');
     document.body.dataset.ready = '1';
   </script>
 </body>

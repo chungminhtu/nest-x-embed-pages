@@ -83,7 +83,7 @@ try {
   for (let i = count - 1; i > 0; i--) {
     await page.locator(`.edit-block[data-index="${i}"] button[title="Lên"]`).click();
   }
-  await page.fill('#pageTitle', 'Bài X đã lưu');
+  await page.fill('#siteTitle', 'Bài X đã lưu');
   log('edited: text block moved to top');
 
   await page.click('#save');

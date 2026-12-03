@@ -1,15 +1,18 @@
 import { buildXPostCard } from './x-post-card.js';
 import { withVietnamese } from './x-embed.js';
+import { emptyContent, normalizeContent } from './tree.js';
 
-// content.json = { title, updatedAt, blocks: [{ id, type: 'text', text } | { id, type: 'x', url, post }] }
+// content.json = { version: 2, title, updatedAt, tree: [{ id, title, children, blocks }] }
+// block = { id, type: 'text', text } | { id, type: 'x', url, post }
+// The old flat { title, blocks } file is read as one root node (tree.js).
 
-export const emptyContent = () => ({ title: 'Bài X đã lưu', updatedAt: null, blocks: [] });
+export { emptyContent, normalizeContent };
 
 export const loadPublishedContent = async () => {
   // Pages caches files ~10 min; the query string skips the CDN copy.
   const res = await fetch(`./content.json?t=${Date.now()}`, { cache: 'no-store' });
   if (!res.ok) return emptyContent();
-  return res.json();
+  return normalizeContent(await res.json());
 };
 
 // Video fallback: video.twimg.com may refuse (403) or the browser may lack the

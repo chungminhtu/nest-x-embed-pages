@@ -8,32 +8,70 @@
   <title>Sửa bài X</title>
   <link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body class="editor">
   <header class="bar">
     <h1>Sửa</h1>
-    <a class="btn" href="./">Xem trang</a>
+    <a class="btn" id="viewLink" href="./">Xem trang</a>
+    <button class="btn" id="download" type="button">Tải content.json</button>
     <button class="btn primary" id="save" type="button">Lưu</button>
   </header>
 
   <details class="token" id="tokenBox">
     <summary id="tokenSummary">GitHub token</summary>
     <div class="panel">
-      <input type="password" id="token" placeholder="Fine-grained PAT (Contents: Read and write)" autocomplete="off">
+      <input type="password" id="token" placeholder="Token GitHub (fine-grained: Contents write · classic: public_repo)" autocomplete="off">
       <button class="btn" id="tokenSave" type="button">Ghi nhớ</button>
       <button class="btn danger" id="tokenClear" type="button">Xoá</button>
     </div>
   </details>
 
   <div class="panel">
-    <input type="text" id="pageTitle" placeholder="Tiêu đề trang">
-  </div>
-  <div class="panel">
-    <input type="url" id="xUrl" placeholder="Dán link bài X: https://x.com/…/status/…">
-    <button class="btn" id="addX" type="button">Thêm bài X</button>
-    <button class="btn" id="addText" type="button">Thêm văn bản</button>
+    <input type="text" id="siteTitle" placeholder="Tên trang web" aria-label="Tên trang web">
   </div>
   <div class="status" id="status" role="status"></div>
-  <main id="blocks" class="blocks"></main>
+
+  <div class="layout">
+    <aside class="tree tree-edit" aria-label="Cây trang">
+      <div id="tree"></div>
+      <button class="btn" id="addRoot" type="button">+ Trang gốc</button>
+    </aside>
+    <section class="page" id="nodePanel">
+      <div class="panel node-head">
+        <input type="text" id="nodeTitle" placeholder="Tên trang" aria-label="Tên trang">
+      </div>
+      <div class="panel node-tools">
+        <button class="btn" id="addChild" type="button">+ Mục con</button>
+        <button class="btn" id="addSibling" type="button">+ Cùng cấp</button>
+        <button class="btn icon" id="moveUp" type="button" title="Lên" aria-label="Lên">↑</button>
+        <button class="btn icon" id="moveDown" type="button" title="Xuống" aria-label="Xuống">↓</button>
+        <button class="btn icon" id="outdent" type="button" title="Lùi ra" aria-label="Lùi ra">←</button>
+        <button class="btn icon" id="indent" type="button" title="Thụt vào" aria-label="Thụt vào">→</button>
+        <button class="btn danger" id="deleteNode" type="button">Xoá trang</button>
+      </div>
+      <div class="panel">
+        <input type="url" id="xUrl" placeholder="Dán link bài X: https://x.com/…/status/…">
+        <button class="btn" id="addX" type="button">Thêm bài X</button>
+        <button class="btn" id="addText" type="button">Thêm văn bản</button>
+      </div>
+      <main id="blocks" class="blocks"></main>
+    </section>
+  </div>
+
+  <dialog id="conflict" class="conflict">
+    <form method="dialog">
+      <h2>Có người vừa lưu trước bạn</h2>
+      <p>Các thay đổi không đụng nhau đã được gộp. Những mục dưới đây bị sửa khác nhau — chọn bản giữ lại:</p>
+      <ol id="conflictList"></ol>
+      <div class="conflict-actions">
+        <button class="btn" type="button" id="allMine">Tất cả: của tôi</button>
+        <button class="btn" type="button" id="allTheirs">Tất cả: bản trên GitHub</button>
+      </div>
+      <div class="conflict-actions">
+        <button class="btn" value="cancel" formnovalidate>Huỷ (chưa lưu)</button>
+        <button class="btn primary" value="apply" id="conflictApply">Gộp và lưu</button>
+      </div>
+    </form>
+  </dialog>
 
   <script type="module" src="./js/editor.js"></script>
 </body>
