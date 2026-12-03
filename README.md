@@ -15,4 +15,4 @@ Thẻ bài X (Twitter) kiểu Nest, chạy trên GitHub Pages: https://chungminh
 - Pages CDN cache ~10 phút; trang xem tự thêm `?t=` để lấy bản mới.
 
 ## Kiểm
-`node tests/pages-check.mjs` (headless, quay video thời gian thật vào `artifacts/videos/`). Token đọc từ biến môi trường `GH_TOKEN`, không ghi ra file/log.
+`node tests/pages-check.mjs` (`CLEANUP=1` = mở lại, xoá hết khối, dán lại bài bằng sự kiện paste, lưu) (headless, quay video thời gian thật vào `artifacts/videos/`). Token đọc từ biến môi trường `GH_TOKEN`, không ghi ra file/log.

@@ -34,6 +34,39 @@ try {
   await page.waitForSelector('body[data-ready="1"]');
   log('editor ready');
 
+  if (process.env.CLEANUP) {
+    // Reopen saved content, delete every block, re-add the post by a real paste.
+    const loaded = await page.locator('.edit-block').count();
+    log(`reopened editor: ${loaded} saved block(s) loaded from the repo`);
+    if (!loaded) throw new Error('saved blocks did not load');
+    while (await page.locator('.edit-block').count()) {
+      await page.locator('.edit-block button[title="Xoá khối"]').first().click();
+    }
+    log('deleted all blocks');
+    await page.locator('#xUrl').focus();
+    await page.evaluate((url) => {
+      const data = new DataTransfer();
+      data.setData('text/plain', url);
+      document.getElementById('xUrl').dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    }, POST);
+    await page.locator('.edit-block .colanode-embed-post').waitFor({ timeout: 20000 });
+    log('pasted post: card shown');
+    await page.click('#save');
+    await page.waitForSelector('body[data-saved]', { timeout: 30000 });
+    log(`saved: ${await page.locator('#status').innerText()}`);
+    await page.waitForSelector('body[data-published]', { timeout: 7 * 60 * 1000 });
+    log(`published: ${await page.locator('#status').innerText()}`);
+    await page.goto(BASE + `?t=${Date.now()}`, { waitUntil: 'load' });
+    await page.waitForSelector('body[data-ready="1"]');
+    const blocks = await page.locator('.block').count();
+    const cards = await page.locator('.colanode-embed-post').count();
+    if (blocks !== 1 || cards !== 1) throw new Error(`public page has ${blocks} blocks, ${cards} cards`);
+    log('public page: only the X card');
+    await page.waitForTimeout(3000);
+    ok = true;
+    throw null;
+  }
+
   await page.fill('#xUrl', POST);
   await page.click('#addX');
   const card = page.locator('.edit-block .colanode-embed-post').last();
@@ -79,7 +112,7 @@ try {
   await page.waitForTimeout(3000);
   ok = true;
 } catch (error) {
-  log(`FAIL ${error.message}`);
+  if (error) log(`FAIL ${error.message}`);
 } finally {
   const video = page.video();
   await context.close();
