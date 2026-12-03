@@ -1,12 +1,18 @@
 {
   "version": 2,
   "title": "Bài X đã lưu",
-  "updatedAt": "2026-12-03T07:13:22.215Z",
+  "updatedAt": "2026-12-03T07:13:29.914Z",
   "tree": [
     {
       "id": "home",
       "title": "Trang chủ",
       "children": [
+        {
+          "id": "tawk2frx",
+          "title": "Nhánh 07:12:54 P2",
+          "children": [],
+          "blocks": []
+        },
         {
           "id": "ct6gb62g",
           "title": "Cấp 2 07:12:54 (P1)",
@@ -32,12 +38,6 @@
                   "text": "P2 sửa thêm, không xung đột"
                 }
               ]
-            },
-            {
-              "id": "tawk2frx",
-              "title": "Nhánh 07:12:54 P2",
-              "children": [],
-              "blocks": []
             }
           ],
           "blocks": []
