@@ -183,7 +183,10 @@ export const mergeContent = (baseRaw, localRaw, remoteRaw, choices = {}) => {
         deletedBy.delete(p);
         restoreUnder(p, keeper);
       } else {
-        removed.add(id);
+        // The deleting side may still have this node elsewhere: put it back there.
+        const there = (who === 'local' ? local : remote).nodes.get(id);
+        if (there && there.parent !== p) n.parent = there.parent;
+        else removed.add(id);
       }
       changed = true;
     }

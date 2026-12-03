@@ -56,6 +56,7 @@ let content = emptyContent();
 let base = emptyContent(); // copy the SHA below points to; merge base
 let baseSha = null;
 let selectedId = null;
+let titleShows = null; // node id whose name is in #nodeTitle
 
 const ghHeaders = (token) => ({
   Accept: 'application/vnd.github+json',
@@ -299,7 +300,8 @@ const render = () => {
   $('nodePanel').hidden = !hit;
   $('viewLink').href = hit ? `./#/${encodeURIComponent(hit.node.id)}` : './';
   if (hit) {
-    if (document.activeElement !== $('nodeTitle')) $('nodeTitle').value = hit.node.title;
+    if (titleShows !== hit.node.id || document.activeElement !== $('nodeTitle')) $('nodeTitle').value = hit.node.title;
+    titleShows = hit.node.id;
     $('moveUp').disabled = hit.index === 0;
     $('moveDown').disabled = hit.index === hit.siblings.length - 1;
     $('indent').disabled = hit.index === 0;

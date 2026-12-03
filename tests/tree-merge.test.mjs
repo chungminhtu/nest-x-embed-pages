@@ -102,6 +102,17 @@ test('child added under a parent the other side deleted is a conflict', () => {
   assert.equal(findNode(drop.tree, 'new'), null);
 });
 
+test('node I moved under a page they deleted: choosing their copy keeps it where they have it', () => {
+  const B = base(), L = clone(B), R = clone(B);
+  const [c] = L.tree.splice(2, 1); L.tree[1].children.push(c); // I move c under b
+  R.tree.splice(1, 1); // they delete b
+  const r = mergeContent(B, L, R);
+  assert.deepEqual(r.conflicts.map((x) => x.key), ['b']);
+  const out = mergeContent(B, L, R, { b: 'remote' }).content;
+  assert.equal(findNode(out.tree, 'b'), null);
+  assert.equal(findNode(out.tree, 'c').parent, null, 'c stays at root');
+});
+
 test('both sides add under the same parent: both kept, in order', () => {
   const B = base(), L = clone(B), R = clone(B);
   L.tree[0].children.push(n('l', 'Mine'));

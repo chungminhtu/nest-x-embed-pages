@@ -81,6 +81,16 @@ try {
   const a = await named(deskCtx, 'A');
   await openEditor(a);
   log(`editor A ready, ${await a.locator('#tree .tree-row').count()} page(s) loaded`);
+  // Remove pages left by earlier runs (delete asks for confirmation; accepted).
+  const old = /^(Cấp 2|Cấp 3|Nhánh) \d\d:\d\d:\d\d/;
+  for (let i = 0; i < 50; i += 1) {
+    const stale = a.locator('#tree .tree-pick').filter({ hasText: old }).first();
+    if (!(await stale.count())) break;
+    log(`delete old test page "${await stale.innerText()}"`);
+    await stale.click();
+    await a.click('#deleteNode');
+    await a.waitForTimeout(300);
+  }
   await a.locator('#tree .tree-row').first().locator('.tree-pick').click();
   await a.click('#addChild'); await a.fill('#nodeTitle', T.l2);
   await a.click('#addChild'); await a.fill('#nodeTitle', T.l3);
