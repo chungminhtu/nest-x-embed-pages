@@ -1,0 +1,57 @@
+:root {
+  --bg: #f7f7f8;
+  --fg: #0f1419;
+  --muted: #536471;
+  --line: #e5e7eb;
+  --accent: #1d9bf0;
+  --danger: #c62828;
+  --panel: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111317; --fg: #e7e9ea; --muted: #8b98a5; --line: #2f3336; --panel: #1a1d22; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.bar {
+  max-width: 880px; margin: 0 auto; padding: 16px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.bar h1 { font-size: 22px; margin: 0; flex: 1; min-width: 0; }
+.blocks { max-width: 880px; margin: 0 auto; padding: 0 16px 24px; display: grid; gap: 16px; }
+.text-block { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; }
+.foot { max-width: 880px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 13px; }
+.muted { color: var(--muted); }
+.plain-link, .video-fallback { color: var(--accent); overflow-wrap: anywhere; }
+.video-fallback { display: block; padding: 24px 12px; text-align: center; background: #f3f4f6; }
+.btn {
+  appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+  border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; text-decoration: none;
+}
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.danger { color: var(--danger); }
+
+/* editor */
+.panel {
+  max-width: 880px; margin: 0 auto 16px; padding: 12px 16px;
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.panel input[type=text], .panel input[type=password], .panel input[type=url] {
+  flex: 1 1 240px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--panel); color: var(--fg); font: inherit;
+}
+.status { max-width: 880px; margin: 0 auto; padding: 0 16px 8px; font-size: 14px; min-height: 21px; }
+.status.err { color: var(--danger); }
+.edit-block { display: grid; gap: 6px; }
+.edit-tools { display: flex; gap: 6px; justify-content: flex-end; }
+.edit-block textarea {
+  width: 100%; min-height: 80px; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--fg); font: inherit; resize: vertical;
+}
+details.token { max-width: 880px; margin: 0 auto 8px; padding: 0 16px; font-size: 14px; }
+details.token .panel { padding: 8px 0; }

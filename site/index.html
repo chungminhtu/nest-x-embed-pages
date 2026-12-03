@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Bài X đã lưu</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 id="title">Bài X đã lưu</h1>
+    <a class="btn" href="./edit.html">Sửa</a>
+  </header>
+  <main id="blocks" class="blocks"></main>
+  <footer class="foot" id="updated"></footer>
+  <script type="module">
+    import { loadPublishedContent, renderBlock } from './js/render.js';
+    const content = await loadPublishedContent();
+    document.title = content.title || document.title;
+    document.getElementById('title').textContent = content.title || 'Bài X đã lưu';
+    const main = document.getElementById('blocks');
+    if (!content.blocks.length) main.innerHTML = '<p class="muted">Chưa có nội dung.</p>';
+    for (const block of content.blocks) main.appendChild(renderBlock(block));
+    if (content.updatedAt) {
+      document.getElementById('updated').textContent =
+        'Cập nhật ' + new Date(content.updatedAt).toLocaleString('vi-VN');
+    }
+    document.body.dataset.ready = '1';
+  </script>
+</body>
+</html>

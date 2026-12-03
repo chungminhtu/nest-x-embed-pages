@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Sửa bài X</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Sửa</h1>
+    <a class="btn" href="./">Xem trang</a>
+    <button class="btn primary" id="save" type="button">Lưu</button>
+  </header>
+
+  <details class="token" id="tokenBox">
+    <summary id="tokenSummary">GitHub token</summary>
+    <div class="panel">
+      <input type="password" id="token" placeholder="Fine-grained PAT (Contents: Read and write)" autocomplete="off">
+      <button class="btn" id="tokenSave" type="button">Ghi nhớ</button>
+      <button class="btn danger" id="tokenClear" type="button">Xoá</button>
+    </div>
+  </details>
+
+  <div class="panel">
+    <input type="text" id="pageTitle" placeholder="Tiêu đề trang">
+  </div>
+  <div class="panel">
+    <input type="url" id="xUrl" placeholder="Dán link bài X: https://x.com/…/status/…">
+    <button class="btn" id="addX" type="button">Thêm bài X</button>
+    <button class="btn" id="addText" type="button">Thêm văn bản</button>
+  </div>
+  <div class="status" id="status" role="status"></div>
+  <main id="blocks" class="blocks"></main>
+
+  <script type="module" src="./js/editor.js"></script>
+</body>
+</html>
